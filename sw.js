@@ -1,5 +1,5 @@
 // 신호가 없어도 장부가 열리게 화면 파일을 폰에 저장해 둠. 장부 내용은 여기 저장하지 않음
-const C = 'jangbu-v1', OWN = ['./', 'index.html', 'parse.js', 'firebase-config.js'];
+const C = 'jangbu-v1', OWN = ['./', 'index.html', 'parse.js', 'firebase-config.js', 'lamb.webp', 'icon.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(OWN))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 const save = (q, r) => { if (r.ok) { const k = r.clone(); caches.open(C).then(c => c.put(q, k)); } return r; };

@@ -1,50 +1,59 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>일본여행 총무 장부</title>
+<title>양윤실 태교여행</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap">
+<meta name="theme-color" content="#ffc4b0">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1413);--ink:light-dark(#241614,#f7ece9);--sub:light-dark(#705b57,#bfa7a2);--line:light-dark(#eaded9,#3d2d2a);--soft:light-dark(#fbf1ed,#2a1e1c);--red:light-dark(#c9341c,#a82a15);--key:light-dark(#b52c16,#ff9c86);--blue:light-dark(#1f3c88,#a9bdff);--field:light-dark(#fff,#241a18)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf6,#261916);--ink:light-dark(#4b3527,#fbeed6);--sub:light-dark(#7d6553,#cbb59c);--line:light-dark(#f0d8cc,#523830);--soft:light-dark(#ffe9df,#3c2722);--head:light-dark(#ffc4b0,#71342a);--pink:#ff9f8f;--cocoa:#4b3527;--edge:light-dark(#4b3527,#b58b7d);--key:light-dark(#b0342a,#ffb3a6);--blue:light-dark(#2f6f9f,#a8d8f5);--field:light-dark(#fff,#32221e);--blob:22px 18px 24px 17px/18px 23px 17px 22px;--cute:Jua,"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;padding-bottom:84px;word-break:keep-all;overflow-wrap:anywhere}
-h1,h2,h3,p{margin:0}h2{font-size:21px;line-height:1.25}h3{font-size:16px}
+h1,h2,h3,p{margin:0}h1,h2,h3,#big,#bigw,.conv input{font-family:var(--cute);font-weight:700;font-synthesis:none}h2{font-size:24px;line-height:1.25}h3{font-size:18px}
 .w{max-width:760px;margin:auto;padding-inline:18px}
 button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
-button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer;font-weight:600}
-button.go{background:var(--red);border-color:var(--red);color:#fff}button:disabled{opacity:.5}
+input,select,textarea{width:100%;min-height:46px;padding:9px 14px;border:2px solid var(--line);border-radius:14px;background:var(--field)}
+button{min-height:44px;padding:8px 18px;border:2px solid var(--edge);border-radius:var(--blob);background:var(--field);cursor:pointer;font-family:var(--cute);font-size:17px;font-weight:700;font-synthesis:none;transition:transform .12s}
+button:active{transform:scale(.96)}
+button.go{background:var(--pink);color:var(--cocoa)}button:disabled{opacity:.5}
 button.t{border:0;background:none;color:var(--key);padding:8px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
 .sub{color:var(--sub);font-size:14px}.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.peek img{display:block;width:100%;height:auto}#drop{position:absolute;left:66%;top:36%;width:12%}
+.peek{width:136px;margin:0 2px 0 auto;position:relative;z-index:1;pointer-events:none;transform-origin:50% 100%;animation:hello .7s ease-in-out 1}
+@keyframes hello{0%{transform:scaleY(.5)}45%{transform:scale(.95,1.12)}75%{transform:scale(1.04,.95)}}
+.card{background:var(--field);border:2px solid var(--edge);border-radius:var(--blob);padding:18px}
 [hidden],.ro .own,.ro [data-del],.ro [data-got]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-header{background:var(--red);color:#fff;padding:18px 0 20px}
-header h1{font-size:17px;font-weight:600}
-#big{font-size:clamp(44px,13vw,72px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-top:12px}
-#bigw{font-size:21px;font-weight:500}
+header{background:var(--head);padding:18px 0 22px;border-bottom:2px solid var(--edge);border-radius:0 0 30px 26px/0 0 24px 30px}
+header h1{font-size:19px}
+.top{display:flex;align-items:flex-end;justify-content:space-between}.top>div:first-child{flex:1;padding-bottom:14px}.top .peek{flex:none;margin-left:0}
+#big{font-size:clamp(38px,11vw,66px);line-height:1.05;margin-top:12px}
+#bigw{font-size:21px}
 header .row{font-size:14px;margin-top:8px;gap:4px 18px}
-.conv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end;margin-top:16px}
-.conv label{font-size:14px}.conv input{background:#fff;color:#241614;border:0;font-size:19px;font-weight:600}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end;padding:12px 14px 14px}
+.conv label{font-size:14px}.conv input{font-size:20px}
 .conv span{padding-bottom:9px;font-size:20px}
 </style>
-<header><div class="w">
-<h1>일본여행 총무 장부</h1>
+<header><div class="w"><div class="top"><div>
+<h1>일본여행 장부</h1>
 <p id="big" class="n">¥0</p><p id="bigw" class="n">₩0</p>
-<div class="row"><span id="hl">남은 엔화 현금</span><span id="hr"></span></div>
-<p id="hp" style="margin-top:10px;font-size:17px" hidden></p>
-<div class="conv"><label for="cj">엔화 가격<input id="cj" inputmode="numeric" placeholder="1,000" autocomplete="off"></label><span>=</span><label for="ck">원화로<input id="ck" inputmode="numeric" placeholder="원" autocomplete="off"></label></div>
+<div class="row"><span id="hl">남은 엔화 현금</span><span id="hr"></span></div></div>
+<div class="peek"><img src="lamb.webp" width="480" height="349" alt=""><svg id="drop" viewBox="0 0 14 20" aria-hidden="true" hidden><path d="M7 2Q14 11 12 15 7 21 2 15 0 11 7 2Z" fill="#a8d8f5" stroke="#4b3527" stroke-width="2"/></svg></div></div>
+<div class="conv card"><label for="cj">엔화 가격<input id="cj" inputmode="numeric" placeholder="1,000" autocomplete="off"></label><span>=</span><label for="ck">원화로<input id="ck" inputmode="numeric" placeholder="원" autocomplete="off"></label></div>
+<p id="hp" style="margin-top:12px" hidden></p>
 </div></header>
 
 <main class="w">
 <p id="stat" class="sub" role="status" style="padding-top:18px">장부를 불러오는 중이에요.</p>
 <p id="sync" class="sub" role="status" style="padding-top:12px" hidden>신호가 약해서 이 폰에만 저장된 내용이 있어요. 연결되면 자동으로 올라가요.</p>
-<section id="v-login" hidden><h2>로그인하고 장부 열기</h2><p class="sub" style="margin:8px 0 16px">총무와 총무가 추가한 친구만 볼 수 있어요. 카톡에서 열었다면 Safari나 Chrome으로 다시 열어 주세요.</p><button class="go" id="gl">Google로 로그인</button></section>
+<section id="v-login" hidden><div class="card"><h2>로그인하고 장부 열기</h2><p class="sub" style="margin:8px 0 16px">총무와 총무가 추가한 친구만 볼 수 있어요. 카톡에서 열었다면 Safari나 Chrome으로 다시 열어 주세요.</p><button class="go" id="gl">Google로 로그인</button></div></section>
 
 <style>
 section{padding:24px 0}
@@ -58,11 +67,11 @@ form.f{display:grid;gap:14px;margin-top:16px}form.f label{font-weight:600;font-s
 </section>
 
 <style>
-#ai{background:var(--soft);border-radius:12px;padding:14px;margin-bottom:24px}
+#ai{background:var(--soft);border:2px solid var(--edge);border-radius:var(--blob);padding:16px;margin-bottom:24px}
 #say{min-height:74px;resize:vertical;margin:6px 0 10px;display:block}
 #ans{white-space:pre-wrap;margin-top:12px}
-.day{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding:20px 0 6px;font-weight:600}
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0;font-weight:400}
+.day{display:flex;justify-content:space-between;gap:10px;background:var(--soft);border-radius:14px;margin-top:18px;padding:7px 12px;font-weight:600}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:start;border:0;border-bottom:2px dotted var(--line);border-radius:0;background:none;padding:12px;font-family:inherit;font-size:16px;font-weight:400}
 .it b{font-weight:600}.it .n{text-align:end}
 </style>
 <section id="v-exp" hidden>
@@ -89,9 +98,9 @@ form.f{display:grid;gap:14px;margin-top:16px}form.f label{font-weight:600;font-s
 </section>
 
 <style>
-.tr{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:19px}
+.tr{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 14px;padding:14px 0;border-bottom:2px dotted var(--line);font-size:19px}
 .tr .n{font-weight:700;color:var(--key)}.tr small{font-weight:400;color:var(--sub);font-size:14px}
-.pp{padding:12px 0;border-bottom:1px solid var(--line)}.bar{height:10px;background:var(--soft);margin-top:5px}.bar i{display:block;height:100%;background:var(--red)}
+.pp{padding:12px 0;border-bottom:2px dotted var(--line)}.bar{height:16px;background:var(--soft);border:2px solid var(--edge);border-radius:9px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pink)}
 #out{min-height:200px;margin-top:12px;font-size:15px}
 </style>
 <section id="v-set" hidden>
@@ -117,13 +126,13 @@ form.f{display:grid;gap:14px;margin-top:16px}form.f label{font-weight:600;font-s
 </main>
 
 <style>
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:2}
-nav .w{display:grid;grid-template-columns:repeat(4,1fr);padding-block:6px}
-nav button{border:0;background:none;border-radius:0;min-height:52px;padding:4px;color:var(--sub)}nav button[aria-current]{color:var(--key);box-shadow:inset 0 3px var(--key)}
-dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:18px}dialog::backdrop{background:#1b1413a6}
-.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ch button{padding:8px 14px;font-weight:500}.ch [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--edge);z-index:2}
+nav .w{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-block:8px}
+nav button{border-color:transparent;background:none;min-height:48px;padding:4px;color:var(--sub)}nav button[aria-current]{color:var(--ink);background:var(--head);border-color:var(--edge)}
+dialog{border:2px solid var(--edge);border-radius:26px 22px 28px 21px/22px 27px 21px 26px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:18px}dialog::backdrop{background:#1b1413a6}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ch button{padding:8px 14px;border-color:var(--line)}.ch [aria-pressed=true]{background:var(--head);border-color:var(--edge)}
 fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:15px;padding:0}
-#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 14px;display:flex;gap:10px;align-items:center;z-index:3}#toast button{background:none;border:0;color:inherit;text-decoration:underline}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:var(--blob);padding:8px 16px;display:flex;gap:10px;align-items:center;z-index:3}#toast button{background:none;border:0;color:inherit;text-decoration:underline}
 </style>
 <nav id="nav" hidden><div class="w"><button data-v="exp">지출</button><button data-v="fund">회비·환전</button><button data-v="set">정산</button><button data-v="conf">설정</button></div></nav>
 
@@ -185,17 +194,17 @@ function render(){
   conv();
   if(!trip)return;
   const fee=trip.fee||0,ow=owe(c),got1=sum(c.p,x=>x.due);
-  $('hp').hidden=!du.length;$('hp').textContent=c.left<0?`공금이 ${W(-c.left)} 모자라요. 회비를 더 걷어야 해요.`:`남은 공금 전체 ${W(c.left)} · ${Y(c.left/r)}, 1인당 ${W(c.left/M().length)}`;
+  $('drop').toggleAttribute('hidden',!(du.length&&c.left<0));$('hp').hidden=!du.length;$('hp').textContent=c.left<0?`공금이 ${W(-c.left)} 모자라요. 회비를 더 걷어야 해요.`:`남은 공금 전체 ${W(c.left)} · ${Y(c.left/r)}, 1인당 ${W(c.left/M().length)}`;
   if(document.activeElement!==$('g-a')&&$('g-a').dataset.v!==String(fee)){$('g-a').value=fee?f0(fee):'';$('g-a').dataset.v=fee}
-  $('chk').innerHTML=fee?c.p.map(x=>{const u=ow.find(o=>o.id===x.id);return `<div class="row sp" style="border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:nowrap;min-height:61px"><span><b>${esc(x.name)}</b><br><span class="sub n">${W(x.due)} 냄</span></span>${u?`<button data-got="${esc(x.id)}">${W(u.o)} 받음</button>`:'<b>완납</b>'}</div>`}).join(''):'';
+  $('chk').innerHTML=fee?c.p.map(x=>{const u=ow.find(o=>o.id===x.id);return `<div class="row sp" style="border-bottom:2px dotted var(--line);padding:8px 0;flex-wrap:nowrap;min-height:61px"><span><b>${esc(x.name)}</b><br><span class="sub n">${W(x.due)} 냄</span></span>${u?`<button data-got="${esc(x.id)}">${W(u.o)} 받음</button>`:'<b>완납</b>'}</div>`}).join(''):'';
   $('rq').hidden=!ow.length;
-  $('list').innerHTML=!ex.length?'<p class="sub" style="padding:20px 0">아직 지출이 없어요. 첫 결제를 하면 여기에 날짜별로 쌓여요.</p>':
+  $('list').innerHTML=!ex.length?'<div style="padding-top:20px"><div class="peek"><img src="lamb.webp" width="480" height="349" alt=""></div><p class="card">아직 지출이 없어요. 첫 결제를 하면 여기에 날짜별로 쌓여요.</p></div>':
     [...new Set(ex.map(e=>e.date))].sort().reverse().map(d=>{const a=ex.filter(e=>e.date===d).sort((x,y)=>y.at-x.at);
       return `<div class="day"><span>${esc(dayName(d))}</span><span class="n">${Y(sum(a,jv))} · ${W(sum(a,kv))}</span></div>`+a.map(e=>
       `<button class="it" data-e="${esc(e.id)}"><span><b>${esc(e.title)}</b><br><span class="sub">${esc(payer(e.by))} · ${esc(whom(e))}</span></span><span class="n">${both(jv(e),kv(e))}</span></button>`).join('')}).join('');
   const fk=sum(buys(),x=>x.krw),fj=sum(buys(),x=>x.jpy);cmp(c);
   $('fxs').textContent=fj?`모두 ${W(fk)}으로 ${Y(fj)}을 바꿨어요. 평균 100엔당 ${(r*100).toFixed(1)}원이에요.`:'환전할 때마다 적으면 평균 환율로 모든 금액을 계산해요.';
-  const line=(a,k,x)=>`<div class="row sp" style="border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:nowrap"><span>${a}</span><button class="t" data-del="${k}/${esc(x.id)}">삭제</button></div>`;
+  const line=(a,k,x)=>`<div class="row sp" style="border-bottom:2px dotted var(--line);padding:8px 0;flex-wrap:nowrap"><span>${a}</span><button class="t" data-del="${k}/${esc(x.id)}">삭제</button></div>`;
   $('fxl').innerHTML=[...fx].sort((a,b)=>b.at-a.at).map(x=>line(`<b class="n">${x.back?Y(x.jpy)+' → '+W(x.krw):W(x.krw)+' → '+Y(x.jpy)}</b>${x.back?' 귀국 환전':''}<br><span class="sub">${esc(dayName(x.date))}, 100엔당 ${(x.krw/x.jpy*100).toFixed(1)}원</span>`,'fx',x)).join('');
   $('dus').textContent=du.length?`${W(got1)} · ${Y(got1/r)} 모였어요.${ow.length?` ${ow.length}명이 아직 덜 냈어요.`:''}`:'1인당 금액을 정하고, 입금될 때마다 받음을 눌러 주세요.';
   $('dul').innerHTML=[...du].sort((a,b)=>b.at-a.at).map(x=>line(`<b>${esc(nm(x.m))}</b> <span class="n">${x.cur==='JPY'?Y(x.amt)+' · '+W(x.amt*r):W(x.amt)+' · '+Y(x.amt/r)}</span><br><span class="sub">${esc(dayName(x.date))}</span>`,'dues',x)).join('');
