@@ -18,6 +18,7 @@ input,select,textarea{width:100%;min-height:46px;padding:9px 14px;border:2px sol
 button{min-height:44px;padding:8px 18px;border:2px solid var(--edge);border-radius:var(--blob);background:var(--field);cursor:pointer;font-family:var(--cute);font-size:17px;font-weight:700;font-synthesis:none;transition:transform .12s}
 button:active{transform:scale(.96)}
 button.go{background:var(--pink);color:var(--cocoa)}button:disabled{opacity:.5}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--edge);border-radius:var(--blob);background:var(--pink);color:var(--cocoa);font-family:var(--cute);font-size:17px;text-decoration:none}
 button.t{border:0;background:none;color:var(--key);padding:8px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
@@ -53,7 +54,8 @@ header .row{font-size:14px;margin-top:8px;gap:4px 18px}
 <main class="w">
 <p id="stat" class="sub" role="status" style="padding-top:18px">장부를 불러오는 중이에요.</p>
 <p id="sync" class="sub" role="status" style="padding-top:12px" hidden>신호가 약해서 이 폰에만 저장된 내용이 있어요. 연결되면 자동으로 올라가요.</p>
-<section id="v-login" hidden><div class="card"><h2>로그인하고 장부 열기</h2><p class="sub" style="margin:8px 0 16px">총무와 총무가 추가한 친구만 볼 수 있어요. 카톡에서 열었다면 Safari나 Chrome으로 다시 열어 주세요.</p><button class="go" id="gl">Google로 로그인</button></div></section>
+<section id="v-login" hidden><div class="card" id="l-ok"><h2>로그인하고 장부 열기</h2><p class="sub" style="margin:8px 0 16px">총무와 총무가 추가한 친구만 볼 수 있어요.</p><button class="go" id="gl">Google로 로그인</button></div>
+<div class="card" id="l-app" hidden><h2>Safari나 Chrome으로 열어 주세요</h2><p class="sub" style="margin:8px 0 16px"><span id="l-n">이 앱</span> 안에서는 Google 로그인이 안 돼요. 외부 브라우저에서 열면 로그인할 수 있어요.</p><div class="row"><a class="btn" id="l-go" hidden>외부 브라우저로 열기</a><button id="l-cp">주소 복사</button></div><p id="l-u" class="sub" style="margin-top:12px;user-select:all;-webkit-user-select:all"></p></div></section>
 
 <style>
 section{padding:24px 0}
@@ -371,6 +373,11 @@ function practice(){
   return {doc:p=>({set:async d=>{S[p]=JSON.parse(JSON.stringify(d));fire()},delete:async()=>{delete S[p];fire()},onSnapshot:n=>live(()=>n(one(p)))}),
     collection:c=>({onSnapshot:n=>live(()=>{const docs=Object.keys(S).filter(k=>k.startsWith(c+'/')).map(one);n({docs,size:docs.length,metadata:meta})})})};
 }
+// 다른 앱 안의 브라우저에서는 Google 로그인이 막힘 -> 외부 브라우저로 안내
+{const ua=navigator.userAgent,app=[[/KAKAOTALK/i,'카카오톡'],[/Instagram/i,'인스타그램'],[/FBAN|FBAV/,'페이스북'],[/NAVER\(inapp/i,'네이버 앱'],[/\bLine\//i,'라인']].find(([r])=>r.test(ua));
+if(app){const url=location.origin+location.pathname;$('l-ok').hidden=true;$('l-app').hidden=false;$('l-n').textContent=app[1];$('l-u').textContent=url;
+  if(app[1]==='카카오톡'){$('l-go').href='kakaotalk://web/openExternal?url='+encodeURIComponent(url);$('l-go').hidden=false}
+  $('l-cp').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('주소를 복사했어요. Safari나 Chrome에 붙여 넣으세요.')}catch{toast('아래 주소를 길게 눌러 복사해 주세요.')}}}}
 async function boot(){
   if(!config.apiKey){$('fa').hidden=true;$('who').hidden=true;connect(practice());$('sync').textContent='연습 모드예요. Firebase를 연결하기 전이라 이 브라우저에만 저장돼요.';const show=$('sync');new MutationObserver(()=>{if(show.hidden)show.hidden=false}).observe(show,{attributes:true});show.hidden=false;return}
   const V='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
