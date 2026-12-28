@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>일본여행 총무 장부</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1413);--ink:light-dark(#241614,#f7ece9);--sub:light-dark(#705b57,#bfa7a2);--line:light-dark(#eaded9,#3d2d2a);--soft:light-dark(#fbf1ed,#2a1e1c);--red:light-dark(#c9341c,#a82a15);--key:light-dark(#b52c16,#ff9c86);--blue:light-dark(#1f3c88,#a9bdff);--field:light-dark(#fff,#241a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;padding-bottom:84px;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h2{font-size:21px;line-height:1.25}h3{font-size:16px}
+.w{max-width:760px;margin:auto;padding-inline:18px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer;font-weight:600}
+button.go{background:var(--red);border-color:var(--red);color:#fff}button:disabled{opacity:.5}
+button.t{border:0;background:none;color:var(--key);padding:8px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.sub{color:var(--sub);font-size:14px}.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+[hidden],.ro .own,.ro [data-del],.ro [data-got]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--red);color:#fff;padding:18px 0 20px}
+header h1{font-size:17px;font-weight:600}
+#big{font-size:clamp(44px,13vw,72px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-top:12px}
+#bigw{font-size:21px;font-weight:500}
+header .row{font-size:14px;margin-top:8px;gap:4px 18px}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end;margin-top:16px}
+.conv label{font-size:14px}.conv input{background:#fff;color:#241614;border:0;font-size:19px;font-weight:600}
+.conv span{padding-bottom:9px;font-size:20px}
+</style>
+<header><div class="w">
+<h1>일본여행 총무 장부</h1>
+<p id="big" class="n">¥0</p><p id="bigw" class="n">₩0</p>
+<div class="row"><span id="hl">남은 엔화 현금</span><span id="hr"></span></div>
+<p id="hp" style="margin-top:10px;font-size:17px" hidden></p>
+<div class="conv"><label for="cj">엔화 가격<input id="cj" inputmode="numeric" placeholder="1,000" autocomplete="off"></label><span>=</span><label for="ck">원화로<input id="ck" inputmode="numeric" placeholder="원" autocomplete="off"></label></div>
+</div></header>
+
+<main class="w">
+<p id="stat" class="sub" role="status" style="padding-top:18px">장부를 불러오는 중이에요.</p>
+<p id="sync" class="sub" role="status" style="padding-top:12px" hidden>신호가 약해서 이 폰에만 저장된 내용이 있어요. 연결되면 자동으로 올라가요.</p>
+<section id="v-login" hidden><h2>로그인하고 장부 열기</h2><p class="sub" style="margin:8px 0 16px">총무와 총무가 추가한 친구만 볼 수 있어요. 카톡에서 열었다면 Safari나 Chrome으로 다시 열어 주세요.</p><button class="go" id="gl">Google로 로그인</button></section>
+
+<style>
+section{padding:24px 0}
+form.f{display:grid;gap:14px;margin-top:16px}form.f label{font-weight:600;font-size:15px}form.f label input,form.f label select{margin-top:5px;font-weight:400}
+</style>
+<section id="v-start" hidden>
+<h2>누구랑 가요?</h2>
+<form class="f" id="fs"><label for="s-me">총무(나) 이름<input id="s-me" required maxlength="12" autocomplete="off"></label>
+<label for="s-names">같이 가는 사람<input id="s-names" placeholder="민수, 지영, 현우" autocomplete="off"></label><label for="s-fee">1인당 회비(원, 선택)<input id="s-fee" inputmode="numeric" placeholder="300,000" autocomplete="off"></label><p class="sub">이름은 쉼표로 구분해요. 나중에 추가하거나 고칠 수 있어요.</p>
+<button class="go">장부 시작하기</button></form>
+</section>
+
+<style>
+#ai{background:var(--soft);border-radius:12px;padding:14px;margin-bottom:24px}
+#say{min-height:74px;resize:vertical;margin:6px 0 10px;display:block}
+#ans{white-space:pre-wrap;margin-top:12px}
+.day{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding:20px 0 6px;font-weight:600}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0;font-weight:400}
+.it b{font-weight:600}.it .n{text-align:end}
+</style>
+<section id="v-exp" hidden>
+<div id="ai" class="own"><label for="say"><b>말하듯이 적으면 정리해 드려요</b></label>
+<textarea id="say" placeholder="이치란 라멘 4200엔, 편의점 1350엔은 민수가 냈어"></textarea>
+<div class="row"><button class="go" id="ask">정리하기</button></div>
+<p id="ans" role="status" hidden></p><div id="pend"></div></div>
+<div class="row sp"><h2>지출</h2><button id="add" class="go own">직접 입력</button></div>
+<div id="list"></div>
+</section>
+
+<section id="v-fund" hidden>
+<h2>회비</h2><p class="sub" id="dus"></p>
+<form class="row own" id="fg" style="margin-top:14px;flex-wrap:nowrap;align-items:end"><label for="g-a" style="flex:1;font-weight:600;font-size:15px">1인당 회비(원)<input id="g-a" inputmode="numeric" required placeholder="300,000" autocomplete="off" style="margin-top:5px;font-weight:400"></label><button style="flex:none">정하기</button></form>
+<div id="chk" style="margin-top:10px"></div>
+<button id="rq" class="own" style="margin-top:14px" hidden>회비 요청 글 복사</button><textarea id="rqo" readonly hidden aria-label="회비 요청 글" style="min-height:130px;margin-top:12px"></textarea>
+<details class="own" style="margin-top:14px"><summary style="min-height:44px;padding:10px 0;cursor:pointer;font-weight:600">다른 금액으로 받았거나 기록을 고칠 때</summary>
+<form class="f" id="fd"><label for="d-m">누가 냈나요<select id="d-m"></select></label><div class="row" style="flex-wrap:nowrap"><label for="d-a" style="flex:2">금액<input id="d-a" inputmode="numeric" required placeholder="300,000" autocomplete="off"></label><label for="d-c" style="flex:1">통화<select id="d-c"><option value="KRW">원</option><option value="JPY">엔</option></select></label></div><button class="go">회비 추가</button></form>
+<div id="dul"></div>
+</details>
+<h2 style="margin-top:36px">환전</h2><p class="sub" id="fxs"></p>
+<form class="f own" id="ff"><div class="row" style="flex-wrap:nowrap"><label for="f-k">낸 원화<input id="f-k" inputmode="numeric" required placeholder="500,000" autocomplete="off"></label><label for="f-j">받은 엔화<input id="f-j" inputmode="numeric" required placeholder="60,000" autocomplete="off"></label></div><p id="f-p" class="sub"></p><button class="go">환전 추가</button></form>
+<div id="fxl"></div>
+</section>
+
+<style>
+.tr{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:19px}
+.tr .n{font-weight:700;color:var(--key)}.tr small{font-weight:400;color:var(--sub);font-size:14px}
+.pp{padding:12px 0;border-bottom:1px solid var(--line)}.bar{height:10px;background:var(--soft);margin-top:5px}.bar i{display:block;height:100%;background:var(--red)}
+#out{min-height:200px;margin-top:12px;font-size:15px}
+</style>
+<section id="v-set" hidden>
+<h2>정산</h2><p class="sub" id="ses"></p><div id="tr"></div>
+<div class="row" style="margin-top:16px"><button class="go" id="cp">카톡용 정산 복사</button><button id="cpa">전체 내역 복사</button></div>
+<textarea id="out" readonly hidden aria-label="복사할 내용"></textarea>
+<h2 style="margin-top:36px">남은 엔화, 쓸까 바꿀까</h2>
+<form class="f" id="fb"><div class="row" style="flex-wrap:nowrap;align-items:end"><label for="b-j">남은 엔화<input id="b-j" inputmode="numeric" autocomplete="off"></label><label for="b-r">귀국 환율(100엔당 원)<input id="b-r" inputmode="decimal" placeholder="예: 800" autocomplete="off"></label></div>
+<p class="sub">은행 앱의 '현찰 팔 때' 환율을 적어 주세요. 매매기준율보다 낮은, 실제로 받는 환율이에요.</p>
+<div id="cmp" role="status"></div>
+<div class="row own" id="b-b" hidden><button class="go">이 환율로 바꿨어요</button><button type="button" id="b-s">일본에서 썼어요</button></div></form>
+<h2 style="margin-top:36px">사람별</h2><div id="ppl"></div>
+<h2 style="margin-top:36px">어디에 썼나</h2><div id="cat"></div>
+</section>
+
+<section id="v-conf" hidden>
+<h2 class="own">멤버</h2><div id="mem" class="f own" style="display:grid;gap:10px;margin-top:14px"></div>
+<form class="row own" id="fm" style="margin-top:10px;flex-wrap:nowrap"><input id="m-n" aria-label="추가할 이름" placeholder="추가할 이름" maxlength="12" required autocomplete="off"><button style="flex:none">추가</button></form>
+<form class="f own" id="fr" style="margin-top:36px"><h2>기준 환율</h2><label for="r-r">100엔당 원화<input id="r-r" inputmode="decimal" required></label><p class="sub">환전 기록이 없을 때만 써요. 처음 값 823원은 2026년 12월 21일 시세예요. 환전을 기록하면 내가 실제로 바꾼 평균 환율을 써요.</p><button>환율 저장</button></form>
+<form class="f own" id="fa" style="margin-top:36px"><h2>같이 볼 친구</h2><label for="a-e">친구의 구글 이메일<textarea id="a-e" rows="3" placeholder="friend@gmail.com" style="margin-top:5px;font-weight:400"></textarea></label><p class="sub">한 줄에 하나씩 적어요. 친구는 볼 수만 있고 고칠 수는 없어요.</p><button>친구 저장</button></form>
+<div id="who" class="row sp" style="margin-top:36px"><span class="sub" id="wm"></span><button class="t" id="lo">로그아웃</button></div>
+</section>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:2}
+nav .w{display:grid;grid-template-columns:repeat(4,1fr);padding-block:6px}
+nav button{border:0;background:none;border-radius:0;min-height:52px;padding:4px;color:var(--sub)}nav button[aria-current]{color:var(--key);box-shadow:inset 0 3px var(--key)}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:18px}dialog::backdrop{background:#1b1413a6}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ch button{padding:8px 14px;font-weight:500}.ch [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:15px;padding:0}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 14px;display:flex;gap:10px;align-items:center;z-index:3}#toast button{background:none;border:0;color:inherit;text-decoration:underline}
+</style>
+<nav id="nav" hidden><div class="w"><button data-v="exp">지출</button><button data-v="fund">회비·환전</button><button data-v="set">정산</button><button data-v="conf">설정</button></div></nav>
+
+<dialog id="dlg" aria-labelledby="dt"><form class="f" id="fe" style="margin:0"><h2 id="dt">지출 입력</h2>
+<label for="e-t">어디에 썼나요<input id="e-t" required maxlength="60" autocomplete="off"></label>
+<div class="row" style="flex-wrap:nowrap"><label for="e-a" style="flex:2">금액<input id="e-a" inputmode="numeric" required autocomplete="off"></label><label for="e-c" style="flex:1">통화<select id="e-c"><option value="JPY">엔</option><option value="KRW">원</option></select></label></div>
+<p id="e-p" class="sub"></p>
+<label for="e-w">누가 냈나요<select id="e-w"></select></label>
+<label for="e-k" id="e-kl">카드 청구 원화(선택)<input id="e-k" inputmode="numeric" placeholder="명세서에 찍힌 금액" autocomplete="off"></label>
+<fieldset><legend>누구 몫인가요</legend><div class="ch" id="e-f"></div></fieldset>
+<fieldset><legend>분류</legend><div class="ch" id="e-g"></div></fieldset>
+<label for="e-d">날짜<input id="e-d" type="date" required></label>
+<p id="e-e" role="alert" style="color:var(--key)" hidden></p>
+<div class="row sp"><button type="button" class="t" id="e-x">삭제</button><span class="row"><button type="button" id="e-n">닫기</button><button class="go" id="e-s">저장</button></span></div>
+</form></dialog>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="tu">되돌리기</button></div>
+
+<script type="module">
+import config from './firebase-config.js';
+import {parse,isQuestion} from './parse.js';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CATS=['식비','교통','숙소','쇼핑','관광','기타'];
+let db=null,trip=null,ex=[],fx=[],du=[],tab='exp',got={},pend=[],form=null,undo=null,tm,ro=false;
+const num=v=>{const n=Number(String(v??'').replace(/[^\d.]/g,''));return isFinite(n)?n:0};
+const f0=n=>Math.round(n).toLocaleString('ko-KR'),Y=n=>(Math.round(n)<0?'-':'')+'¥'+f0(Math.abs(n)),W=n=>(Math.round(n)<0?'-':'')+'₩'+f0(Math.abs(n));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayName=s=>{const [y,m,d]=s.split('-').map(Number);return `${m}월 ${d}일 (${'일월화수목금토'[new Date(y,m-1,d).getDay()]})`};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const M=()=>trip?.members||[],nm=i=>M().find(m=>m.id===i)?.name||'?';
+// fx.back = 귀국 후 엔화를 원화로 되바꾼 기록. 평균 환율에는 넣지 않음
+const buys=()=>fx.filter(x=>!x.back),backs=()=>fx.filter(x=>x.back);
+const rate=()=>{const b=buys(),j=sum(b,x=>x.jpy);return j>0?sum(b,x=>x.krw)/j:(trip?.ref||823)/100};
+const kv=e=>e.krw>0?e.krw:e.cur==='KRW'?e.amt:e.amt*rate();
+const jv=e=>e.cur==='JPY'?e.amt:e.amt/rate();
+const both=(j,k)=>`<b>${Y(j)}</b><br><span class="sub">${W(k)}</span>`;
+const payer=p=>p==='cash'?'공금 현금':p==='card'?'공금 카드':nm(p);
+const pool=e=>e.by==='cash'||e.by==='card';
+const whom=e=>e.for.length===M().length?'전원':e.for.map(nm).join(', ');
+
+// 정산: 받을 돈 = 회비 + 대신 낸 돈 - 내 몫
+function calc(){
+  const r=rate(),gain=sum(backs(),x=>x.krw-x.jpy*r),p=M().map(m=>({id:m.id,name:m.name,
+    due:sum(du.filter(d=>d.m===m.id),d=>d.cur==='JPY'?d.amt*r:d.amt),
+    paid:sum(ex.filter(e=>e.by===m.id),kv),
+    share:sum(ex.filter(e=>e.for.includes(m.id)),e=>kv(e)/e.for.length)}));
+  p.forEach(x=>x.bal=x.due+x.paid-x.share+gain/M().length);
+  return {p,gain,total:sum(ex,kv),totalJ:sum(ex,jv),
+    left:sum(p,x=>x.due)-sum(ex.filter(pool),kv)+gain,
+    yen:sum(buys(),x=>x.jpy)-sum(backs(),x=>x.jpy)+sum(du.filter(d=>d.cur==='JPY'),d=>d.amt)-sum(ex.filter(e=>e.by==='cash'&&e.cur==='JPY'),e=>e.amt),
+    tr:p.filter(x=>x.id!==trip?.treas&&Math.round(x.bal)!==0)};
+}
+// 아직 덜 낸 사람. 엔화로 낸 회비의 환율 오차 1%는 완납으로 봄
+const owe=c=>c.p.map(x=>({...x,o:Math.round((trip?.fee||0)-x.due)})).filter(x=>x.o>(trip?.fee||0)*.01);
+function render(){
+  const r=rate(),c=calc(),t=nm(trip?.treas);
+  $('big').textContent=Y(c.yen);$('bigw').textContent=W(c.yen*r);
+  $('hr').textContent=`${buys().length?'내 환율':'기준 환율'} 100엔 = ${(r*100).toLocaleString('ko-KR',{maximumFractionDigits:1})}원`;
+  conv();
+  if(!trip)return;
+  const fee=trip.fee||0,ow=owe(c),got1=sum(c.p,x=>x.due);
+  $('hp').hidden=!du.length;$('hp').textContent=c.left<0?`공금이 ${W(-c.left)} 모자라요. 회비를 더 걷어야 해요.`:`남은 공금 전체 ${W(c.left)} · ${Y(c.left/r)}, 1인당 ${W(c.left/M().length)}`;
+  if(document.activeElement!==$('g-a')&&$('g-a').dataset.v!==String(fee)){$('g-a').value=fee?f0(fee):'';$('g-a').dataset.v=fee}
+  $('chk').innerHTML=fee?c.p.map(x=>{const u=ow.find(o=>o.id===x.id);return `<div class="row sp" style="border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:nowrap;min-height:61px"><span><b>${esc(x.name)}</b><br><span class="sub n">${W(x.due)} 냄</span></span>${u?`<button data-got="${esc(x.id)}">${W(u.o)} 받음</button>`:'<b>완납</b>'}</div>`}).join(''):'';
+  $('rq').hidden=!ow.length;
+  $('list').innerHTML=!ex.length?'<p class="sub" style="padding:20px 0">아직 지출이 없어요. 첫 결제를 하면 여기에 날짜별로 쌓여요.</p>':
+    [...new Set(ex.map(e=>e.date))].sort().reverse().map(d=>{const a=ex.filter(e=>e.date===d).sort((x,y)=>y.at-x.at);
+      return `<div class="day"><span>${esc(dayName(d))}</span><span class="n">${Y(sum(a,jv))} · ${W(sum(a,kv))}</span></div>`+a.map(e=>
+      `<button class="it" data-e="${esc(e.id)}"><span><b>${esc(e.title)}</b><br><span class="sub">${esc(payer(e.by))} · ${esc(whom(e))}</span></span><span class="n">${both(jv(e),kv(e))}</span></button>`).join('')}).join('');
+  const fk=sum(buys(),x=>x.krw),fj=sum(buys(),x=>x.jpy);cmp(c);
+  $('fxs').textContent=fj?`모두 ${W(fk)}으로 ${Y(fj)}을 바꿨어요. 평균 100엔당 ${(r*100).toFixed(1)}원이에요.`:'환전할 때마다 적으면 평균 환율로 모든 금액을 계산해요.';
+  const line=(a,k,x)=>`<div class="row sp" style="border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:nowrap"><span>${a}</span><button class="t" data-del="${k}/${esc(x.id)}">삭제</button></div>`;
+  $('fxl').innerHTML=[...fx].sort((a,b)=>b.at-a.at).map(x=>line(`<b class="n">${x.back?Y(x.jpy)+' → '+W(x.krw):W(x.krw)+' → '+Y(x.jpy)}</b>${x.back?' 귀국 환전':''}<br><span class="sub">${esc(dayName(x.date))}, 100엔당 ${(x.krw/x.jpy*100).toFixed(1)}원</span>`,'fx',x)).join('');
+  $('dus').textContent=du.length?`${W(got1)} · ${Y(got1/r)} 모였어요.${ow.length?` ${ow.length}명이 아직 덜 냈어요.`:''}`:'1인당 금액을 정하고, 입금될 때마다 받음을 눌러 주세요.';
+  $('dul').innerHTML=[...du].sort((a,b)=>b.at-a.at).map(x=>line(`<b>${esc(nm(x.m))}</b> <span class="n">${x.cur==='JPY'?Y(x.amt)+' · '+W(x.amt*r):W(x.amt)+' · '+Y(x.amt/r)}</span><br><span class="sub">${esc(dayName(x.date))}</span>`,'dues',x)).join('');
+  if($('d-m').dataset.k!==JSON.stringify(M())){const v=$('d-m').value;$('d-m').innerHTML=M().map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');if(v&&M().some(m=>m.id===v))$('d-m').value=v;$('d-m').dataset.k=JSON.stringify(M())}
+  $('ses').textContent=`총 ${Y(c.totalJ)} · ${W(c.total)} 썼어요. 총무 ${t}님이 낸 회비에서 남은 돈을 돌려주고, 모자란 사람에게는 더 받아요.${backs().length?` 귀국 환전 ${c.gain<0?'손해':'이익'} ${W(Math.abs(c.gain))}도 똑같이 나눴어요.`:''}`;
+  $('tr').innerHTML=c.tr.length?c.tr.map(x=>`<div class="tr"><span>${esc(x.name)} <small>${x.bal<0?'더 걷을 돈':'돌려줄 돈'}</small></span><span class="n">${W(Math.abs(x.bal))} <small>${Y(Math.abs(x.bal)/r)}</small></span></div>`).join(''):'<p style="padding:14px 0">지금은 주고받을 돈이 없어요.</p>';
+  $('ppl').innerHTML=c.p.map(x=>`<div class="pp"><div class="row sp"><b>${esc(x.name)}${x.id===trip.treas?' (총무)':''}</b><span class="n">쓴 몫 <b>${Y(x.share/r)}</b> · ${W(x.share)}</span></div><p class="sub">회비 ${W(x.due)}, 대신 낸 돈 ${W(x.paid)}</p></div>`).join('');
+  const g=CATS.map(n=>({n,k:sum(ex.filter(e=>e.cat===n),kv)})).filter(x=>x.k).sort((a,b)=>b.k-a.k),mx=g[0]?.k;
+  $('cat').innerHTML=g.length?g.map(x=>`<div class="pp" style="border:0;padding:8px 0"><div class="row sp"><span>${x.n}</span><span class="n"><b>${Y(x.k/r)}</b> · ${W(x.k)}</span></div><div class="bar"><i style="width:${x.k/mx*100}%"></i></div></div>`).join(''):'<p class="sub">지출을 적으면 분류별로 보여요.</p>';
+  if(!$('mem').contains(document.activeElement))$('mem').innerHTML=M().map(m=>`<div class="row" style="flex-wrap:nowrap"><input id="n-${esc(m.id)}" data-ren="${esc(m.id)}" value="${esc(m.name)}" maxlength="12" aria-label="이름">${m.id===trip.treas?'<span class="sub" style="flex:none;padding:0 12px">총무</span>':`<button class="t" style="flex:none" data-out="${esc(m.id)}">빼기</button>`}</div>`).join('');
+  if(document.activeElement!==$('r-r'))$('r-r').value=trip.ref;
+  drawPend();
+}
+function show(){
+  const ready=got.trip&&got.expenses&&got.fx&&got.dues;
+  $('v-start').hidden=!(ready&&!trip);$('nav').hidden=!(ready&&trip);
+  for(const v of['exp','fund','set','conf'])$('v-'+v).hidden=!(ready&&trip&&tab===v);
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(ready)render();
+}
+// 지폐만 되바꾼다고 보고, 1,000엔 미만은 동전으로 따로 안내
+let bEdit=false;
+const back=()=>{const y=num($('b-j').value),b=num($('b-r').value)/100,bill=Math.floor(y/1000)*1000;return {y,b,bill,coin:y-bill,ok:bill>0&&b>=3&&b<=30}};
+function cmp(c=calc()){
+  if(!bEdit&&document.activeElement!==$('b-j'))$('b-j').value=c.yen>0?f0(c.yen):'';
+  const r=rate(),{y,b,bill,coin,ok}=back(),use=bill*r,ex2=bill*b,d=use-ex2,mx=Math.max(use,ex2);$('b-b').hidden=!ok;
+  if(!ok){$('cmp').innerHTML=`<p>${y&&y<1000?'1,000엔 미만은 동전이라 바꾸기 어려워요. 일본에서 쓰는 게 나아요.':!y?'남은 엔화가 없어요.':b?'100엔당 원화로 적어 주세요. 예: 800':`남은 ${Y(y)}은 내 환율로 ${W(y*r)}어치예요. 귀국 환율을 적으면 비교해 드려요.`}</p>`;return}
+  const bar=(t,k)=>`<div style="padding:7px 0"><div class="row sp"><span>${t}</span><b class="n">${W(k)}</b></div><div class="bar"><i style="width:${k/mx*100}%"></i></div></div>`;
+  $('cmp').innerHTML=`<h3 style="font-size:20px;line-height:1.35">${Math.abs(d)<1?'어느 쪽이든 같아요':d>0?`일본에서 쓰는 게 ${W(d)} 이득`:`귀국해서 바꾸는 게 ${W(-d)} 이득`}</h3>${Math.abs(d)<1?'':`<p class="sub">지폐 ${Y(bill)} 기준, 1인당 ${W(Math.abs(d)/M().length)} 차이예요.</p>`}`
+    +bar('일본에서 다 쓰면',use)+bar('귀국해서 바꾸면',ex2)
+    +`<p class="sub">${d>0?`단, 어차피 살 물건일 때만 이득이에요. 필요 없는 걸 사느니 바꿔서 ${W(ex2)}을 받는 게 나아요. `:''}${coin?`동전 ${Y(coin)}은 바꾸기 어려우니 일본에서 먼저 쓰세요.`:''}</p>`;
+}
+$('b-j').oninput=()=>{bEdit=true;cmp()};$('b-r').oninput=()=>cmp();
+const stat=s=>{$('stat').textContent=s;$('stat').hidden=!s};
+let last='j';
+function conv(){const r=rate();if(last==='j')$('ck').value=num($('cj').value)?f0(num($('cj').value)*r):'';else $('cj').value=num($('ck').value)?f0(num($('ck').value)/r):''}
+$('cj').oninput=()=>{last='j';conv()};$('ck').oninput=()=>{last='k';conv()};
+for(const i of['cj','ck','f-k','f-j','d-a','e-a','e-k','b-j','g-a','s-fee'])$(i).addEventListener('blur',()=>{const n=num($(i).value);$(i).value=n?f0(n):''});
+
+function toast(s,u){clearTimeout(tm);$('tt').textContent=s;undo=u||null;$('tu').hidden=!u;$('toast').hidden=false;tm=setTimeout(()=>$('toast').hidden=true,u?8000:4000)}
+$('tu').onclick=()=>{const u=undo;$('toast').hidden=true;u&&u()};
+const why=e=>/permission-denied/.test(e?.code)?'이 계정은 장부를 고칠 권한이 없어요. 총무 계정으로 로그인해 주세요.':/resource-exhausted/.test(e?.code)?'오늘 무료 사용량을 다 썼어요. 내일 다시 저장해 주세요.':'저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';
+// 저장이 확인될 때까지 기다림. 신호가 약하면 알려 줌
+async function write(fn){
+  if(!db){toast('아직 장부에 연결되지 않았어요.');return false}
+  const slow=setTimeout(()=>toast('신호가 약해서 아직 저장 중이에요. 화면을 닫지 마세요.'),6000);
+  try{await fn();clearTimeout(slow);return true}catch(e){clearTimeout(slow);toast(why(e));return false}
+}
+const put=(c,o)=>{const {id,...d}=o;return write(()=>db.doc(c+'/'+id).set(d))};
+const setTrip=o=>write(()=>db.doc('trip/main').set(o));
+async function del(c,id){const o={expenses:ex,fx,dues:du}[c].find(x=>x.id===id);if(o&&await write(()=>db.doc(c+'/'+id).delete()))toast('삭제했어요.',()=>put(c,o));}
+const busy=async(b,fn)=>{if(b.disabled)return;b.disabled=true;try{return await fn()}finally{b.disabled=false}};
+
+$('fs').onsubmit=e=>{e.preventDefault();const me=$('s-me').value.trim();if(!me)return;
+  const n=[...new Set([me,...$('s-names').value.split(/[,，、\/\n]+/).map(s=>s.trim().slice(0,12)).filter(Boolean)])];
+  const members=n.map((name,i)=>({id:'m'+i+uid(),name}));busy(e.submitter,()=>setTrip({members,treas:members[0].id,ref:823,fee:num($('s-fee').value)}))};
+document.querySelector('nav').onclick=e=>{const v=e.target.dataset.v;if(v){tab=v;show();scrollTo(0,0)}};
+const fp=()=>{const k=num($('f-k').value),j=num($('f-j').value);$('f-p').textContent=k&&j?`100엔당 ${(k/j*100).toFixed(1)}원에 바꾼 셈이에요.`:''};
+$('f-k').oninput=$('f-j').oninput=fp;
+$('ff').onsubmit=e=>{e.preventDefault();const krw=num($('f-k').value),jpy=num($('f-j').value);if(!krw||!jpy)return toast('원화와 엔화를 모두 적어 주세요.');
+  if(krw/jpy<3||krw/jpy>30)return toast('환율이 이상해요. 원화와 엔화 칸이 바뀌지 않았는지 확인해 주세요.');
+  busy(e.submitter,async()=>{if(await put('fx',{id:uid(),krw,jpy,date:today(),at:Date.now()})){e.target.reset();fp();toast('환전을 기록했어요.')}})};
+$('fd').onsubmit=e=>{e.preventDefault();const amt=num($('d-a').value);if(!amt)return toast('금액을 적어 주세요.');
+  busy(e.submitter,async()=>{if(await put('dues',{id:uid(),m:$('d-m').value,amt,cur:$('d-c').value,date:today(),at:Date.now()})){$('d-a').value='';toast('회비를 기록했어요.')}})};
+$('fg').onsubmit=e=>{e.preventDefault();const fee=num($('g-a').value);if(!fee)return toast('금액을 적어 주세요.');busy(e.submitter,async()=>{if(await setTrip({...trip,fee}))toast('1인당 회비를 정했어요.')})};
+$('chk').onclick=e=>{const id=e.target.dataset.got,u=id&&owe(calc()).find(x=>x.id===id);if(u)busy(e.target,async()=>{const o={id:uid(),m:id,amt:u.o,cur:'KRW',date:today(),at:Date.now()};if(await put('dues',o))toast(`${u.name}님 ${W(u.o)} 받았어요.`,()=>write(()=>db.doc('dues/'+o.id).delete()))})};
+$('rq').onclick=()=>{const c=calc(),r=rate(),o=owe(c).filter(x=>x.id!==trip.treas);if(!o.length)return toast('총무 말고는 모두 냈어요.');copy(`[일본여행 회비]
+1인당 ${W(trip.fee)} (약 ${Y(trip.fee/r)})이에요. 아직 안 낸 분은 보내 주세요!
+
+${o.map(x=>`${x.name} ${W(x.o)}`).join('\n')}`,'rqo')};
+$('fb').onsubmit=e=>{e.preventDefault();const {b,bill,ok}=back();if(!ok)return;if(bill>calc().yen+.5)return toast('장부에 남은 엔화보다 많아요. 금액을 확인해 주세요.');
+  busy(e.submitter||$('fb').querySelector('.go'),async()=>{const o={id:uid(),back:true,jpy:bill,krw:Math.round(bill*b),date:today(),at:Date.now()};if(await put('fx',o)){bEdit=false;$('b-j').blur();render();toast('정산에 반영했어요.',()=>write(()=>db.doc('fx/'+o.id).delete()))}})};
+$('b-s').onclick=()=>{bEdit=false;open({id:uid(),title:'남은 엔화 쇼핑',amt:back().y,cur:'JPY',by:'cash',krw:0,for:M().map(m=>m.id),cat:'쇼핑',date:today(),at:Date.now()},'new')};
+$('fm').onsubmit=e=>{e.preventDefault();const name=$('m-n').value.trim();if(!name)return;if(M().some(m=>m.name===name))return toast('같은 이름이 있어요.');
+  busy(e.submitter,async()=>{if(await setTrip({...trip,members:[...M(),{id:'m'+uid(),name}]})){$('m-n').value='';toast('추가했어요. 이전 지출의 몫은 바뀌지 않아요.')}})};
+$('fr').onsubmit=e=>{e.preventDefault();const v=num($('r-r').value);if(v<300||v>3000)return toast('100엔당 원화로 적어 주세요. 예: 823');busy(e.submitter,async()=>{if(await setTrip({...trip,ref:v}))toast('기준 환율을 저장했어요.')})};
+$('mem').onchange=e=>{const id=e.target.dataset.ren,name=e.target.value.trim();if(!id)return;if(!name||M().some(m=>m.id!==id&&m.name===name)){e.target.value=nm(id);return toast('비어 있거나 겹치는 이름이에요.')}setTrip({...trip,members:M().map(m=>m.id===id?{...m,name}:m)})};
+$('mem').onclick=e=>{const id=e.target.dataset.out;if(!id)return;if(ex.some(x=>x.by===id||x.for.includes(id))||du.some(d=>d.m===id))return toast('지출이나 회비 기록이 있는 사람은 뺄 수 없어요.');busy(e.target,()=>setTrip({...trip,members:M().filter(m=>m.id!==id)}))};
+$('v-fund').addEventListener('click',e=>{const k=e.target.dataset.del;if(k){const [c,i]=k.split('/');busy(e.target,()=>del(c,i))}});
+
+// 지출 입력창. form.o = 편집 중인 지출, form.src = 'new' | 'saved' | 'pend'
+function open(o,src,i){
+  form={src,i,o:{...o,for:[...o.for]}};
+  $('dt').textContent=src==='new'?'지출 입력':'지출 고치기';
+  $('e-w').innerHTML=[['cash','공금 현금'],['card','공금 카드'],...M().map(m=>[m.id,m.name+' 개인 돈'])].map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');
+  $('e-t').value=o.title;$('e-a').value=o.amt?f0(o.amt):'';$('e-c').value=o.cur;$('e-w').value=o.by;$('e-k').value=o.krw?f0(o.krw):'';$('e-d').value=o.date;
+  $('e-x').hidden=src!=='saved';$('e-e').hidden=true;chips();if(!$('dlg').open)$('dlg').showModal();
+}
+function chips(){const o=form.o,b=(a,v,t,on)=>`<button type="button" data-${a}="${esc(v)}" aria-pressed="${on}">${esc(t)}</button>`;
+  $('e-f').innerHTML=M().map(m=>b('m',m.id,m.name,o.for.includes(m.id))).join('');$('e-g').innerHTML=CATS.map(c=>b('g',c,c,o.cat===c)).join('');prev()}
+function prev(){const a=num($('e-a').value),j=$('e-c').value==='JPY',r=rate(),noCard=!j||$('e-w').value==='cash';$('e-kl').hidden=noCard;
+  const k=!noCard&&num($('e-k').value)||(j?a*r:a),n=form.o.for.length;
+  $('e-p').textContent=a?`${Y(j?a:a/r)} = ${W(k)}${n?`, 1인당 ${Y((j?a:a/r)/n)} · ${W(k/n)}`:''}`:'금액을 적으면 엔화와 원화로 같이 보여요.'}
+$('fe').oninput=()=>form&&prev();
+$('e-f').onclick=e=>{const m=e.target.dataset.m;if(m){const a=form.o.for;form.o.for=a.includes(m)?a.filter(x=>x!==m):[...a,m];e.target.setAttribute('aria-pressed',form.o.for.includes(m));prev()}};
+$('e-g').onclick=e=>{const g=e.target.dataset.g;if(g){form.o.cat=g;for(const b of $('e-g').children)b.setAttribute('aria-pressed',b===e.target)}};
+const grab=()=>{const cur=$('e-c').value,by=$('e-w').value;return {...form.o,title:$('e-t').value.trim(),amt:num($('e-a').value),cur,by,krw:cur==='JPY'&&by!=='cash'?num($('e-k').value):0,date:$('e-d').value}};
+$('fe').onsubmit=e=>{e.preventDefault();const o=grab(),bad=!o.title?'어디에 썼는지 적어 주세요.':!o.amt?'금액을 적어 주세요.':!o.for.length?'누구 몫인지 한 명 이상 골라 주세요.':'';
+  $('e-e').textContent=bad;$('e-e').hidden=!bad;if(bad)return;
+  if(form.src==='pend'){pend[form.i]=o;$('dlg').close();return drawPend()}
+  busy($('e-s'),async()=>{if(await put('expenses',o)){$('dlg').close();toast('저장했어요.')}else{$('e-e').textContent='아직 저장되지 않았어요. 연결을 확인하고 다시 눌러 주세요.';$('e-e').hidden=false}})};
+$('e-n').onclick=()=>$('dlg').close();$('dlg').onclose=()=>form=null;
+$('e-x').onclick=()=>busy($('e-x'),async()=>{const id=form.o.id;await del('expenses',id);$('dlg').close()});
+$('add').onclick=()=>open({id:uid(),title:'',amt:0,cur:'JPY',by:'cash',krw:0,for:M().map(m=>m.id),cat:'식비',date:today(),at:Date.now()},'new');
+$('list').onclick=e=>{const b=e.target.closest('[data-e]');if(b&&!ro)open(ex.find(x=>x.id===b.dataset.e),'saved')};
+
+// 한 줄 메모 정리 (규칙은 parse.js)
+function drawPend(){
+  $('pend').innerHTML=pend.length?`<p style="margin-top:14px"><b>이렇게 적을까요?</b></p>`+pend.map((e,i)=>`<button class="it" data-p="${i}"><span><b>${esc(e.title)}</b><br><span class="sub">${esc(payer(e.by))} · ${esc(whom(e))} · ${esc(dayName(e.date))}</span></span><span class="n">${both(jv(e),kv(e))}</span></button><button class="t" data-px="${i}">이 항목 빼기</button>`).join('')+`<div class="row" style="margin-top:10px"><button class="go" data-ok>${pend.length}건 저장</button><span class="sub">항목을 누르면 고칠 수 있어요.</span></div>`:''}
+$('pend').onclick=e=>{const p=e.target.closest('[data-p]'),x=e.target.dataset.px;
+  if(p)open(pend[+p.dataset.p],'pend',+p.dataset.p);
+  else if(x!=null){pend.splice(+x,1);drawPend()}
+  else if('ok' in e.target.dataset)busy(e.target,async()=>{let n=0;while(pend.length){if(!await put('expenses',pend[0]))break;pend.shift();n++}drawPend();if(!pend.length)toast(n+'건을 저장했어요.')})};
+const say=s=>{$('ans').textContent=s;$('ans').hidden=!s};
+// 간단한 질문은 장부 숫자로 바로 답함
+function answer(q){const c=calc(),r=rate(),d=new Date(),two=k=>`${Y(k/r)} (${W(k)})`;
+  const m=M().find(m=>q.includes(m.name)||(m.name.length===3&&q.includes(m.name.slice(1))));
+  if(m){const x=c.p.find(p=>p.id===m.id);return `${m.name}님 몫은 ${two(x.share)}이고, 지금 정산하면 ${W(Math.abs(x.bal))} ${x.bal<0?'더 내야 해요':'돌려받아요'}.`}
+  if(/남/.test(q))return `남은 엔화 현금은 ${two(c.yen*r)}, 남은 공금 전체는 ${two(c.left)}이에요.`;
+  if(/오늘|어제/.test(q)){const y=/어제/.test(q);if(y)d.setDate(d.getDate()-1);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return `${y?'어제':'오늘'}은 ${two(sum(ex.filter(e=>e.date===k),kv))} 썼어요.`}
+  const g=CATS.find(g=>q.includes(g));if(g)return `${g}에 ${two(sum(ex.filter(e=>e.cat===g),kv))} 썼어요.`;
+  return `지금까지 모두 ${two(c.total)} 썼어요.`}
+$('ask').onclick=()=>{const q=$('say').value.trim();if(!q)return say('쓴 돈을 적어 주세요. 예: 라멘 4200엔');
+  if(isQuestion(q))return say(answer(q));
+  const {entries,lost}=parse(q,{members:M(),me:trip.treas}),t=Date.now();
+  pend.push(...entries.map((e,i)=>({...e,id:uid()+i,krw:0,at:t+i})));drawPend();
+  say(lost.length?`금액을 못 찾았어요: ${lost.join(', ')}`:entries.length?'':'금액을 못 찾았어요. 예: 라멘 4200엔');
+  if(entries.length&&!lost.length)$('say').value=''};
+
+async function copy(s,i='out'){const t=$(i);t.value=s;t.hidden=false;try{await navigator.clipboard.writeText(s);toast('복사했어요. 카톡에 붙여 넣으세요.')}catch{t.focus();t.select();toast('아래 글을 길게 눌러 복사해 주세요.')}}
+$('cp').onclick=()=>{const c=calc(),r=rate(),t=nm(trip.treas);copy(`[일본여행 정산]
+총 지출 ${Y(c.totalJ)} (${W(c.total)})
+환율 100엔 = ${(r*100).toFixed(1)}원${backs().length?`\n귀국 환전 ${c.gain<0?'손해':'이익'} ${W(Math.abs(c.gain))} (똑같이 나눔)`:''}
+
+1인당 쓴 몫
+${c.p.map(x=>`${x.name} ${Y(x.share/r)} (${W(x.share)})`).join('\n')}
+
+남은 회비 정산
+${c.tr.map(x=>`${x.name} ${W(Math.abs(x.bal))} ${x.bal<0?'더 보내 주세요':'돌려드려요'}`).join('\n')||'없음'}`)};
+$('cpa').onclick=()=>copy(['날짜\t항목\t분류\t엔화\t원화\t낸 사람\t누구 몫',...[...ex].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.at-b.at).map(e=>[e.date,e.title,e.cat,Math.round(jv(e)),Math.round(kv(e)),payer(e.by),whom(e)].join('\t'))].join('\n'));
+
+$('fa').onsubmit=e=>{e.preventDefault();const emails=[...new Set($('a-e').value.toLowerCase().split(/[\s,;]+/).filter(Boolean))],bad=emails.find(x=>!/^[^@]+@[^@]+\.[^@]+$/.test(x));
+  if(bad)return toast('이메일이 아니에요: '+bad);busy(e.submitter,async()=>{if(await write(()=>db.doc('access/main').set({emails})))toast('저장했어요. 친구에게 이 주소를 보내 주세요.')})};
+
+// 저장소 연결. 저장은 먼저 폰에 쓰이고, 연결되면 서버로 올라감
+function connect(x){
+  db=x;const fresh={},wait={};
+  const late=setTimeout(()=>stat('인터넷에 연결되지 않았어요. 폰에 저장된 내용을 보여 드려요. 새로 적은 건 연결되면 올라가요.'),8000);
+  const err=e=>{clearTimeout(late);stat(/permission-denied/.test(e?.code)?'이 계정은 장부를 볼 수 없어요. 총무에게 로그인한 이메일을 추가해 달라고 하세요.':'장부 연결이 끊겼어요. 화면을 새로 열어 주세요.');$('v-conf').hidden=false;document.body.classList.add('ro')};
+  const on=(k,s,set)=>{const c=s.metadata.fromCache;if(!c)fresh[k]=1;wait[k]=s.metadata.hasPendingWrites;$('sync').hidden=!Object.values(wait).some(Boolean);
+    // 캐시만 보고 '비어 있음'으로 판단하지 않음
+    if(!c||s.exists||s.size||(k!=='trip'&&!got[k])){set();got[k]=1}else if(got[k]){set()}
+    if(Object.keys(fresh).length===4){clearTimeout(late);stat(ro&&!trip?'총무가 아직 장부를 시작하지 않았어요.':'')}
+    show();if(ro)$('v-start').hidden=true};
+  db.doc('trip/main').onSnapshot(s=>on('trip',s,()=>trip=s.exists?s.data():null),err);
+  const col=(k,set)=>db.collection(k).onSnapshot(s=>on(k,s,()=>set(s.docs.map(q=>({...q.data(),id:q.id})))),err);
+  col('expenses',v=>ex=v);col('fx',v=>fx=v);col('dues',v=>du=v);
+}
+// Firebase 설정 전 연습용: 이 브라우저에만 저장
+function practice(){
+  const K='jangbu-practice',L=[],meta={fromCache:false,hasPendingWrites:false};let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch{}
+  const fire=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}L.forEach(f=>f())},one=p=>({id:p.split('/').pop(),exists:p in S,data:()=>S[p],metadata:meta});
+  const live=f=>{L.push(f);f()};
+  return {doc:p=>({set:async d=>{S[p]=JSON.parse(JSON.stringify(d));fire()},delete:async()=>{delete S[p];fire()},onSnapshot:n=>live(()=>n(one(p)))}),
+    collection:c=>({onSnapshot:n=>live(()=>{const docs=Object.keys(S).filter(k=>k.startsWith(c+'/')).map(one);n({docs,size:docs.length,metadata:meta})})})};
+}
+async function boot(){
+  if(!config.apiKey){$('fa').hidden=true;$('who').hidden=true;connect(practice());$('sync').textContent='연습 모드예요. Firebase를 연결하기 전이라 이 브라우저에만 저장돼요.';const show=$('sync');new MutationObserver(()=>{if(show.hidden)show.hidden=false}).observe(show,{attributes:true});show.hidden=false;return}
+  const V='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+  const [A,U,F]=await Promise.all([import(V+'app.js'),import(V+'auth.js'),import(V+'firestore.js')]);
+  const app=A.initializeApp(config),auth=U.getAuth(app);
+  const fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+  $('gl').onclick=()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()).catch(e=>{if(/popup-closed|cancelled-popup/.test(e.code))return;toast(/unauthorized-domain/.test(e.code)?'Firebase의 승인된 도메인에 이 주소를 추가해 주세요.':/popup-blocked/.test(e.code)?'팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.':/operation-not-allowed|configuration-not-found/.test(e.code)?'Firebase에서 Google 로그인을 켜 주세요.':'로그인하지 못했어요. Safari나 Chrome에서 다시 해 주세요.')});
+  $('lo').onclick=()=>U.signOut(auth).then(()=>location.reload());
+  // 신호가 없으면 서버 확인을 기다리지 않음. 나중에 거절되면 알림
+  const quick=p=>{let slow=false;return new Promise((ok,no)=>{const t=setTimeout(()=>{slow=true;ok()},navigator.onLine?2500:200);p.then(()=>{clearTimeout(t);ok()},e=>{clearTimeout(t);slow?toast(why(e)):no(e)})})};
+  const M1={includeMetadataChanges:true};
+  const store={doc:p=>{const d=F.doc(fs,p);return {set:v=>quick(F.setDoc(d,v)),delete:()=>quick(F.deleteDoc(d)),onSnapshot:(n,e)=>F.onSnapshot(d,M1,s=>n({id:s.id,exists:s.exists(),data:()=>s.data(),metadata:s.metadata}),e)}},
+    collection:c=>({onSnapshot:(n,e)=>F.onSnapshot(F.collection(fs,c),M1,s=>n({docs:s.docs,size:s.size,metadata:s.metadata}),e)})};
+  let begun=false;
+  U.onAuthStateChanged(auth,async u=>{
+    $('v-login').hidden=!!u;if(!u)return stat('');if(begun)return;begun=true;stat('장부를 불러오는 중이에요.');
+    $('wm').textContent=u.email;
+    // access/main은 총무만 읽을 수 있음 -> 읽히면 총무
+    const key='jangbu-role-'+u.uid;let role=null;try{role=localStorage.getItem(key)}catch{}
+    const check=F.getDoc(F.doc(fs,'access/main')).then(s=>{$('a-e').value=(s.data()?.emails||[]).join('\n');return 'own'},e=>/permission-denied/.test(e.code)?'view':null);
+    const set=x=>{ro=x!=='own';document.body.classList.toggle('ro',ro);if(got.trip)show()};
+    if(!role)role=await check;set(role);connect(store);
+    check.then(x=>{if(x){set(x);try{localStorage.setItem(key,x)}catch{}}});
+  });
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+boot().catch(e=>{console.error(e);stat('장부를 열지 못했어요. 인터넷 연결과 firebase-config.js 내용을 확인해 주세요.')});
+</script></body></html>
